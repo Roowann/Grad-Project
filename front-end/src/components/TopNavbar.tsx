@@ -16,6 +16,7 @@ import {
   ChevronDown,
   X,
   Map,
+  CreditCard,
 } from "lucide-react";
 import { Input } from "./ui/Input";
 import { clearTokens, apiGetProfile } from "../lib/api";
@@ -27,6 +28,7 @@ const SEARCH_ITEMS = [
   { title: "Skill Analysis", href: "/dashboard/skills", icon: PieChart, type: "Feature" },
   { title: "Jobs Board", href: "/dashboard/jobs", icon: Briefcase, type: "Page" },
   { title: "Courses Library", href: "/dashboard/courses", icon: BookOpen, type: "Page" },
+  { title: "Subscriptions Plan", href: "/dashboard/subscriptions", icon: CreditCard, type: "Page" },
   { title: "Settings", href: "/dashboard/settings", icon: Settings, type: "Page" },
 ];
 
@@ -43,6 +45,7 @@ const navLinks = [
   { name: "Courses", href: "/dashboard/courses", icon: BookOpen },
   { name: "Skills", href: "/dashboard/skills", icon: PieChart },
   { name: "Jobs", href: "/dashboard/jobs", icon: Briefcase },
+  { name: "Subscriptions", href: "/dashboard/subscriptions", icon: CreditCard },
 ];
 
 export function TopNavbar() {

@@ -62,7 +62,7 @@ export function MentorDetails() {
 
           <div className="text-right">
              <div className="text-2xl font-bold text-primary">{mentor.price}</div>
-             <p className="text-xs text-muted-foreground">per 60 min session</p>
+             <p className="text-xs text-muted-foreground"> 60 min per session</p>
           </div>
         </CardContent>
       </Card>

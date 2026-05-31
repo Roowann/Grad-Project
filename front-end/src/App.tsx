@@ -22,6 +22,7 @@ import { Profile } from './pages/Profile';
 import { AdminLayout } from './layouts/AdminLayout';
 import { AdminLogin } from './pages/admin/AdminLogin';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
+import { Subscriptions } from './pages/Subscriptions';
 
 function App() {
   const location = useLocation();
@@ -49,6 +50,7 @@ function App() {
         <Route path="courses/:id" element={<CourseDetails />} />
         <Route path="profile" element={<Profile />} />
         <Route path="settings" element={<Settings />} />
+        <Route path="subscriptions" element={<Subscriptions />} />
         {/* Add more routes here later */}
       </Route>
       <Route path="/auth" element={<AuthLayout />}>

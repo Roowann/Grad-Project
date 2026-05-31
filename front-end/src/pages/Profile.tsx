@@ -3,6 +3,7 @@ import { Edit, Zap, Bug, ArrowRight } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
 import { storage } from "../lib/storage";
+import { apiGetProfile } from "../lib/api";
 import { useNavigate } from "react-router-dom";
 
 export function Profile() {
@@ -23,30 +24,24 @@ export function Profile() {
     const saved = storage.get("user_profile", null);
     if (saved) {
       setProfile(saved);
-      return;
     }
 
-    // Fallback: fetch from API using stored token
-    const token = storage.get("access_token", null);
-    if (!token) return;
-
-    fetch(`${import.meta.env.VITE_API_URL}/students/profile`, {
-      headers: { authorization: `bearer ${token}` },
-    })
-      .then((res) => res.json())
+    // Always fetch latest profile from API to ensure it's up to date
+    apiGetProfile()
       .then((json) => {
-        const user = json.data;
+        const user = json.data || json;
+        if (!user) return;
         const profileData = {
           firstName: user.firstName || "",
           lastName: user.lastName || "",
           email: user.email || "",
           location: user.location || "",
-          title: "",
-          bio: "",
-          joinedDate: new Date(user.createdAt).toLocaleDateString("en-US", {
+          title: user.title || "",
+          bio: user.bio || "",
+          joinedDate: user.createdAt ? new Date(user.createdAt).toLocaleDateString("en-US", {
             month: "long",
             year: "numeric",
-          }),
+          }) : "Compass Member",
         };
         storage.set("user_profile", profileData);
         setProfile(profileData);

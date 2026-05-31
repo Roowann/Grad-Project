@@ -6,7 +6,7 @@ export const COURSES = [
     duration: "4h 30m",
     rating: 4.9,
     level: "Advanced",
-    category: "Development",
+    category: "Development" ,
     image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&auto=format&fit=crop&q=60",
     tags: ["React", "Hooks", "Performance"],
     description: "Master advanced React patterns and hooks to build scalable, performant, and maintainable applications. This course covers everything from compound components to state reducers.",
@@ -127,7 +127,7 @@ export const COURSES = [
     rating: 4.9,
     level: "Intermediate",
     category: "Development",
-    image: "https://images.unsplash.com/photo-1618477247222-ac60c747d79b?w=400&h=250&auto=format&fit=crop&q=60",
+    image: "/public/30c.webp",
     tags: ["Next.js", "React", "Server Components"],
     description: "Learn Next.js from the ground up, including the App Router, Server Components, Server Actions, and deploying full-stack apps seamlessly.",
     syllabus: [
